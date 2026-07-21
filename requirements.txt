@@ -2,7 +2,7 @@
 # Python 3.11+
 
 # Core ONNX manipulation and scoring
-onnx>=1.16
+onnx>=1.22.0
 onnxruntime==1.24.4  # pin to the version used on Kaggle LB
 numpy>=1.26
 
