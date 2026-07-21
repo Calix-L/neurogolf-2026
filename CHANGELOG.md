@@ -10,7 +10,7 @@ Format: Keep a Changelog 1.1.0, this project adheres to Semantic Versioning at t
 ## [v325] — 2026-07-16
 
 ### Added
-- `solvers/task118_v4_fallback.py`: conservative ambiguity fallback merging task118 v3 with the rolling baseline.
+- `solvers/task118/task118_v4_fallback.py`: conservative ambiguity fallback merging task118 v3 with the rolling baseline.
 - `solvers_agent_task118_lastday_semantic/` family: `build_v4_fallback.py`, `build_complete_cross.py`, `analyze_selector.py`, `search_reference.py`.
 
 ### Notes

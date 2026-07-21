@@ -24,6 +24,7 @@ competition (Google Brain / IJCAI-ECAI 2026).
 - [背景](#背景)
 - [最终成绩](#最终成绩)
 - [仓库结构](#仓库结构)
+- [架构](#架构)
 - [快速开始](#快速开始)
 - [Pipeline 用法](#pipeline-用法)
 - [核心方法论](#核心方法论)
@@ -57,7 +58,7 @@ Google Brain / IJCAI-ECAI 2026 的 Kaggle 比赛 **[neurogolf-2026](https://www.
 
 完整冲榜历史 v1 → v325 见 [`WORK_LOG_2026-07-11.md`](WORK_LOG_2026-07-11.md)(3362 行,含每次提交的 SHA-256、cost 变化、LB 分数、ref 编号)。版本要点见 [`CHANGELOG.md`](CHANGELOG.md)。
 
-> ⚠️ **注意**:原 `submission.zip`(v324)和 `submissions/submission.zip`(v325_task118_ab)在仓库清理过程中被误删,**本仓库不含最终提交 zip**。如需重建,可参考 `pipeline/build_submission_from_ledger.py` 和 `solvers/task118_v4_fallback.py` 重新生成。
+> ⚠️ **注意**:原 `submission.zip`(v324)和 `submissions/submission.zip`(v325_task118_ab)在仓库清理过程中被误删,**本仓库不含最终提交 zip**。如需重建,可参考 `pipeline/build_submission_from_ledger.py` 和 `solvers/task118/task118_v4_fallback.py` 重新生成。
 
 ## 仓库结构
 
@@ -75,8 +76,10 @@ neurogolf-2026/
 │   ├── graph_surgery.py         # ONNX 图手术
 │   ├── score.py                 # 本地评分函数
 │   └── ...                      # 其他辅助工具
-├── solvers/                     # 941 个扁平化的单 task build 脚本
-│   └── taskNNN_*.py             # 每个 task 的 ONNX 算子压缩实验
+├── solvers/                     # 单 task build 脚本,按 task 号分子目录
+│   ├── taskNNN/                 # 131 个子目录,每个含该 task 的多个 build_*.py 变体
+│   │   └── taskNNN_*.py         # 每个 task 的 ONNX 算子压缩实验
+│   └── *.py                     # 150 个跨 task 通用工具(absorb_*, commute_*, etc.)
 ├── pipeline/                    # 11 个提交 pipeline 脚本
 │   ├── build_submission_from_ledger.py  # 最终组装:rolling ledger → 400 onnx → submission.zip
 │   ├── assemble_from_ledger.py
@@ -93,6 +96,7 @@ neurogolf-2026/
 │   └── dependabot.yml / FUNDING.yml / markdown-link-check.json
 ├── WORK_LOG_2026-07-11.md       # 3362 行完整冲榜日志(v1 → v325)
 ├── CHANGELOG.md                  # 版本变更日志
+├── ARCHITECTURE.md               # 三层架构与数据流说明
 ├── CONTRIBUTING.md               # 贡献指南
 ├── CODE_OF_CONDUCT.md           # 行为准则
 ├── CITATION.cff                  # 学术引用
@@ -101,6 +105,21 @@ neurogolf-2026/
 ├── requirements.txt              # Python 依赖
 ├── LICENSE                       # MIT
 └── README.md                     # 本文件
+```
+
+## 架构
+
+三层结构,详见 [`ARCHITECTURE.md`](ARCHITECTURE.md):
+
+```
+build/      ── 173 个跨 task 基础设施脚本(score, search, mining, graph surgery, llm_solver, sgd)
+   │           produces candidate ONNX
+   ▼
+solvers/    ── 131 个 taskNNN/ 子目录 + 150 个跨 task 通用工具
+   │           emits candidate taskNNN.onnx
+   ▼
+pipeline/   ── 11 个 rolling ledger + submission.zip 组装脚本
+                build_submission_from_ledger.py 是最终 400-onnx 打包器
 ```
 
 ## 快速开始
@@ -137,7 +156,7 @@ python pipeline/build_submission_from_ledger.py \
 每个 `solvers/taskNNN_*.py` 是一个独立的 ONNX 算子压缩实验。以 task080 为例:
 
 ```bash
-python solvers/task080_topk_line_color.py
+python solvers/task080/task080_topk_line_color.py
 # 输出 candidate task080.onnx,通过 fresh10000 真值验证后并入 rolling ledger
 ```
 
@@ -160,10 +179,10 @@ python solvers/task080_topk_line_color.py
 
 | 阶段 | cost | 脚本 |
 |---|---|---|
-| 1. 删除动态 10×30 FLOAT OneHot | 5661 → 5111 | `solvers/task080_drop_ones30.py` |
-| 2. 单次 QLinearConv 打包正交/对角邻接 | 5111 → 4801 | `solvers/task080_packed_neighbor_code.py` |
-| 3. 邻居读取改行后列的共享 Gather 链 | 4801 → 4688 | `solvers/task080_direct_palette_gather.py` |
-| 4. 3×30 UINT8 表 + TopK 线色提取 | 4688 → 4549 | `solvers/task080_topk_line_color.py` |
+| 1. 删除动态 10×30 FLOAT OneHot | 5661 → 5111 | `solvers/task080/task080_drop_ones30.py` |
+| 2. 单次 QLinearConv 打包正交/对角邻接 | 5111 → 4801 | `solvers/task080/task080_packed_neighbor_code.py` |
+| 3. 邻居读取改行后列的共享 Gather 链 | 4801 → 4688 | `solvers/task080/task080_direct_palette_gather.py` |
+| 4. 3×30 UINT8 表 + TopK 线色提取 | 4688 → 4549 | `solvers/task080/task080_topk_line_color.py` |
 
 ## 本地评分
 
@@ -186,6 +205,7 @@ python build/score.py --blend out_bundles/*.zip --out submission.zip
 
 ## 文档
 
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — 三层架构与数据流,rolling ledger 机制
 - [`WORK_LOG_2026-07-11.md`](WORK_LOG_2026-07-11.md) — 3362 行完整冲榜日志,每版 cost/LB/SHA-256
 - [`CHANGELOG.md`](CHANGELOG.md) — 版本里程碑摘要
 - [`NOTES.md`](NOTES.md) — 项目笔记与评分公式细节
@@ -193,6 +213,7 @@ python build/score.py --blend out_bundles/*.zip --out submission.zip
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — 贡献指南
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — 行为准则
 - [`CITATION.cff`](CITATION.cff) — 学术引用
+- [`solvers/README.md`](solvers/README.md) — 单 task 子目录索引
 
 ## 贡献
 
