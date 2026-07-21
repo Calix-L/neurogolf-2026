@@ -13,7 +13,9 @@ competition (Google Brain / IJCAI-ECAI 2026).
 [![Stars](https://img.shields.io/github/stars/calixlin/neurogolf-2026?style=social)](https://github.com/calixlin/neurogolf-2026/stargazers)
 [![Issues](https://img.shields.io/github/issues/calixlin/neurogolf-2026)](https://github.com/calixlin/neurogolf-2026/issues)
 
-**Public LB 7411.14** · v324 (2026-07-13) · Top target 7864.02
+**🥉 Bronze Medalist** · Public LB **7411.14** · v324 (2026-07-13) · Top target 7864.02
+
+<img src="docs/bronze-medal.png" alt="NeuroGolf 2026 Bronze Medal" width="720">
 
 </div>
 
@@ -50,6 +52,8 @@ Google Brain / IJCAI-ECAI 2026 的 Kaggle 比赛 **[neurogolf-2026](https://www.
 - 文件大小 ≤ 1.44 MB
 
 ## 最终成绩
+
+🥉 **Bronze Medalist** — Kaggle neurogolf-2026 铜牌。
 
 | 版本 | Public LB | 日期 | 说明 |
 |---|---|---|---|
