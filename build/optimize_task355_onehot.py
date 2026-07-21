@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Compress exact task355 color selectors using OneHot."""
+from pathlib import Path
+import numpy as np,onnx
+from onnx import helper,numpy_helper,TensorProto
+R=Path(__file__).resolve().parent;m=onnx.load(R/'tmp_v94/task355.onnx');ns=[]
+for n in m.graph.node:
+ o=n.output[0] if n.output else ''
+ if o=='selWb':ns.append(helper.make_node('OneHot',['Widx','depth10','ohh'],['selWu'],axis=1))
+ elif o in {'v133_355_selWu_precast','selWu'}:continue
+ else:ns.append(n)
+del m.graph.node[:];m.graph.node.extend(ns)
+m.graph.initializer.extend([numpy_helper.from_array(np.array(10,np.int64),'depth10'),numpy_helper.from_array(np.array([0,1],np.float16),'ohh')]);del m.graph.value_info[:];m=onnx.shape_inference.infer_shapes(m,strict_mode=True);onnx.checker.check_model(m,full_check=True);o=R/'solvers_agent_task355_repair';o.mkdir(exist_ok=True);onnx.save(m,o/'task355_exact_onehot.onnx')

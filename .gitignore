@@ -1,0 +1,81 @@
+# Audit / score / profiling intermediate products
+audit_*.json
+audit_*.csv
+audit_*.jsonl
+audit_*_index.json
+score_*.json
+score_*.csv
+onnxruntime_profile_*.json
+rolling_after_*.json
+fresh_task*.json
+incremental_audit_*.json
+
+# Lock files
+.rolling_*.lock
+.rolling_gate.lock
+
+# Tmp experiment dirs
+tmp_*/
+tmp_v*/
+tmp_*/
+
+# Candidate / snapshot dirs
+candidates_*/
+crossrule_*/
+generic_v*/
+audit_stage_*/
+dataset_baseline_*/
+zero_scan_*/
+leaderboard_snapshots/
+leaderboard_current/
+research_scorer_*/
+scorer_*/
+stress_*/
+top_team_public/
+
+# Kaggle data (not for public repo)
+datasets/
+external/
+bundles/
+input/
+kernels/
+arcgen_cache/
+data/
+public_artifacts/
+notebooks/
+submissions/
+
+# ONNX / PyTorch intermediates
+*.onnx
+*.pt
+*.pth
+*.lock
+*.log
+
+# Discussion / private LB data
+discussion_*.md
+discussion_*.txt
+discussion_*.json
+publicleaderboard_*.csv
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.conda/
+.venv-*/
+*.egg-info/
+_build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Local installs
+.codex/
+.ort124/
+.venv-*/

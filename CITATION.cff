@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If this ONNX graph-surgery toolkit was useful, please cite it."
+title: "neurogolf-2026: ARC-AGI ONNX solver toolkit"
+type: software
+authors:
+  - given-names: "calixlin"
+    alias: "calixlin"
+repository-code: "https://github.com/calixlin/neurogolf-2026"
+url: "https://github.com/calixlin/neurogolf-2026"
+keywords:
+  - kaggle
+  - arc-agi
+  - onnx
+  - neurogolf
+  - graph-surgery
+  - einsum
+  - qlinearconv
+license: MIT
+version: "325"
+date-released: "2026-07-16"
+preferred-citation:
+  type: software
+  title: "neurogolf-2026: ARC-AGI ONNX solver toolkit"
+  authors:
+    - given-names: "calixlin"
+  year: 2026
+  url: "https://github.com/calixlin/neurogolf-2026"
