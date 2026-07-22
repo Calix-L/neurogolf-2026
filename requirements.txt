@@ -4,7 +4,7 @@
 # Core ONNX manipulation and scoring
 onnx>=1.16
 onnxruntime==1.24.4  # pin to the version used on Kaggle LB
-numpy>=1.26
+numpy>=2.5.1
 
 # Optional: used by sgd_* and gpu_search_* scripts for torch-based search
 torch>=2.4
