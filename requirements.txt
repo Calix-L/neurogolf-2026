@@ -7,4 +7,4 @@ onnxruntime==1.24.4  # pin to the version used on Kaggle LB
 numpy>=1.26
 
 # Optional: used by sgd_* and gpu_search_* scripts for torch-based search
-torch>=2.4
+torch>=2.13.0
